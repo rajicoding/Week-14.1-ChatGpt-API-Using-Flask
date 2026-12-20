@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chef Assistant | Your Recipes</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #F7F4EC;
+            color: #293D30;
+            min-height: 100vh;
+        }
+
+        /* Header */
+
+        header {
+            padding: 20px 35px;
+            background: #174D38;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .header-content {
+            max-width: 1050px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand-subtitle {
+            font-size: 11px;
+            color: #D9E7D8;
+            margin-top: 5px;
+        }
+
+        .powered {
+            font-size: 11px;
+            color: #E6D58D;
+        }
+
+        /* Main container */
+
+        .chat-container {
+            max-width: 900px;
+            margin: auto;
+            padding: 45px 25px 65px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-heading .label {
+            display: inline-block;
+            background: #E5EFE3;
+            color: #36734A;
+            padding: 8px 17px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .page-heading h1 {
+            color: #174D38;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .page-heading p {
+            color: #778477;
+            font-size: 14px;
+        }
+
+        /* User message */
+
+        .user-message {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 30px;
+        }
+
+        .user-bubble {
+            background: #E5EEE2;
+            color: #345541;
+            padding: 17px 21px;
+            border-radius: 20px 20px 5px 20px;
+            max-width: 78%;
+            line-height: 1.8;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+            border: 1px solid #D8E5D4;
+        }
+
+        .user-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #65836B;
+            margin-bottom: 7px;
+        }
+
+        /* Assistant section */
+
+        .assistant-heading {
+            font-size: 17px;
+            font-weight: 700;
+            color: #174D38;
+            margin-bottom: 15px;
+        }
+
+        .recipe-content {
+            background: #FFFFFF;
+            border: 1px solid #EAE5D9;
+            border-radius: 20px;
+            padding: 30px;
+            line-height: 1.8;
+            box-shadow: 0 6px 22px rgba(45,65,45,0.05);
+            overflow-wrap: anywhere;
+        }
+
+        /* Recipe titles */
+
+        .recipe-content h2 {
+            font-size: 23px;
+            font-weight: 800;
+            margin-top: 28px;
+            margin-bottom: 17px;
+            padding-bottom: 12px;
+            color: #174D38;
+            border-bottom: 2px solid #E8EEDB;
+        }
+
+        .recipe-content h2:first-child {
+            margin-top: 0;
+        }
+
+        /* Subsection headings */
+
+        .recipe-content h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 24px;
+            margin-bottom: 10px;
+            color: #438052;
+        }
+
+        .recipe-content p {
+            margin: 10px 0;
+            color: #647064;
+            font-size: 14px;
+        }
+
+        /* Lists */
+
+        .recipe-content ul,
+        .recipe-content ol {
+            padding-left: 25px;
+            margin: 12px 0 22px;
+        }
+
+        .recipe-content li {
+            padding-left: 5px;
+            margin-bottom: 10px;
+            line-height: 1.8;
+            color: #566357;
+            font-size: 14px;
+        }
+
+        .recipe-content ol li::marker {
+            color: #438052;
+            font-weight: 700;
+        }
+
+        .recipe-content ul li::marker {
+            color: #D5A93C;
+        }
+
+        .recipe-content strong {
+            color: #315B3D;
+            font-weight: 700;
+        }
+
+        /* Recipe separators */
+
+        .recipe-content hr {
+            border: none;
+            border-top: 1px dashed #D8E1D4;
+            margin: 35px 0;
+        }
+
+        /* New recipe button */
+
+        .button-container {
+            text-align: center;
+            margin-top: 32px;
+        }
+
+        .new-chat {
+            display: inline-block;
+            padding: 14px 28px;
+            background: #176342;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.2s;
+            box-shadow: 0 5px 14px rgba(23,99,66,0.15);
+        }
+
+        .new-chat:hover {
+            background: #104B31;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            text-align: center;
+            color: #92998E;
+            font-size: 11px;
+            margin-top: 40px;
+        }
+
+        /* Mobile */
+
+        @media(max-width: 600px) {
+
+            header {
+                padding: 17px 18px;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .powered {
+                display: none;
+            }
+
+            .chat-container {
+                padding: 30px 16px 45px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .user-bubble {
+                max-width: 95%;
+            }
+
+            .recipe-content {
+                padding: 20px 17px;
+            }
+
+            .recipe-content h2 {
+                font-size: 20px;
+            }
+
+            .recipe-content h3 {
+                font-size: 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <div>
+                <div class="brand">👨‍🍳 Chef Assistant</div>
+                <div class="brand-subtitle">
+                    An AI-Powered Conversational Cooking Assistant
+                </div>
+            </div>
+
+            <div class="powered">✨ Powered by Gemini AI</div>
+        </div>
+    </header>
+
+    <main class="chat-container">
+
+        <section class="page-heading">
+            <div class="label">✨ YOUR PERSONALIZED RECIPES</div>
+            <h1>Let's Get Cooking!</h1>
+            <p>Here are some delicious ideas made from your ingredients.</p>
+        </section>
+
+        <div class="user-message">
+            <div class="user-bubble">
+                <div class="user-label">YOUR INGREDIENTS</div>
+                {{ prompt }}
+            </div>
+        </div>
+
+        <div class="assistant-message">
+
+            <div class="assistant-heading">
+                👨‍🍳 Chef's Suggestions
+            </div>
+
+            <div class="recipe-content">
+                {{ response|safe }}
+            </div>
+
+        </div>
+
+        <div class="button-container">
+            <a href="/" class="new-chat">＋ Create New Recipes</a>
+        </div>
+
+        <div class="footer">
+            Made with ❤️ for food lovers · Google Gemini AI
+        </div>
+
+    </main>
+
+</body>
+</html>

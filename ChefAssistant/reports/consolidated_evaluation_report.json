@@ -1,0 +1,303 @@
+{
+    "Ingredient Evaluation": {
+        "Available Ingredient Names": {
+            "TP": 31,
+            "FP": 0,
+            "FN": 0,
+            "Precision": 1.0,
+            "Recall": 1.0,
+            "F1 Score": 1.0
+        },
+        "Unavailable Ingredient Names": {
+            "TP": 8,
+            "FP": 0,
+            "FN": 0,
+            "Precision": 1.0,
+            "Recall": 1.0,
+            "F1 Score": 1.0
+        },
+        "Available Ingredient Quantities": {
+            "Correct": 31,
+            "Incorrect": 0,
+            "Accuracy": 1.0
+        },
+        "Unavailable Ingredient Quantities": {
+            "Correct": 8,
+            "Incorrect": 0,
+            "Accuracy": 1.0
+        },
+        "Ingredient Availability Classification": {
+            "Correct": 39,
+            "Misclassified": 0,
+            "Missed": 0,
+            "Extra": 0,
+            "Accuracy": 1.0
+        },
+        "JSON Structure Validation": {
+            "Valid": 17,
+            "Invalid": 0,
+            "Accuracy": 1.0
+        }
+    },
+    "Robustness Evaluation": {
+        "Available Ingredient Names": {
+            "TP": 14,
+            "FP": 0,
+            "FN": 0,
+            "Precision": 1.0,
+            "Recall": 1.0,
+            "F1 Score": 1.0
+        },
+        "Unavailable Ingredient Names": {
+            "TP": 5,
+            "FP": 0,
+            "FN": 0,
+            "Precision": 1.0,
+            "Recall": 1.0,
+            "F1 Score": 1.0
+        },
+        "Available Ingredient Quantities": {
+            "Correct": 14,
+            "Incorrect": 0,
+            "Accuracy": 1.0
+        },
+        "Unavailable Ingredient Quantities": {
+            "Correct": 5,
+            "Incorrect": 0,
+            "Accuracy": 1.0
+        },
+        "Ingredient Availability Classification": {
+            "Correct": 19,
+            "Misclassified": 0,
+            "Missed": 0,
+            "Extra": 0,
+            "Accuracy": 1.0
+        },
+        "JSON Structure Validation": {
+            "Valid": 8,
+            "Invalid": 0,
+            "Accuracy": 1.0
+        }
+    },
+    "Recipe Generation Evaluation": {
+        "JSON Structure Validation": {
+            "Valid": 5,
+            "Invalid": 0,
+            "JSON Structure Accuracy": 1.0,
+            "Error Analysis": []
+        },
+        "Ingredient Evaluation": {
+            "Ingredient Name Correct": 9,
+            "Ingredient Name Incorrect": 0,
+            "Ingredient Name Accuracy": 1.0,
+            "Quantity Correct": 5,
+            "Quantity Incorrect": 1,
+            "Quantity Accuracy": 0.8333333333333334,
+            "Unavailable Ingredient Violations": 0,
+            "Error Analysis": [
+                {
+                    "Test Case": 5,
+                    "Recipe": 2,
+                    "Ingredient": "dal",
+                    "Expected Quantity": "1cup",
+                    "Predicted Quantity": "0.25cup"
+                }
+            ],
+            "Unavailable Ingredient Error Analysis": []
+        },
+        "Quantity Suitability": {
+            "Total Recipes": 15,
+            "Suitable": 14,
+            "Not Suitable": 1,
+            "Quantity Suitability Percentage": 93.33333333333333
+        },
+        "Recipe Quality Summary": {
+            "Total Recipes": 15,
+            "Good Quality": 15,
+            "Poor Quality": 0,
+            "Recipe Quality Percentage": 100.0
+        },
+        "Recipe Quality Details": [
+            {
+                "recipe_name": "Simple Tomato Onion Rice",
+                "ingredient_relevance": "Good",
+                "additional_ingredients": "Good",
+                "cuisine_suitability": "Good",
+                "instruction_clarity": "Good",
+                "cooking_sequence": "Good",
+                "recipe_completeness": "Good",
+                "overall_quality": "Good",
+                "issues": [],
+                "explanation": "The recipe makes excellent use of the available ingredients, uses reasonable pantry staples as additional ingredients, and provides clear, logical, and complete instructions for preparing a simple tomato onion rice dish."
+            },
+            {
+                "recipe_name": "Tomato Onion Fried Rice",
+                "ingredient_relevance": "Good",
+                "additional_ingredients": "Good",
+                "cuisine_suitability": "Good",
+                "instruction_clarity": "Good",
+                "cooking_sequence": "Good",
+                "recipe_completeness": "Good",
+                "overall_quality": "Good",
+                "issues": [],
+                "explanation": "The recipe effectively utilizes the available rice, onions, and tomatoes, while incorporating sensible pantry staples like oil, soy sauce, and salt. The instructions are clear, logically sequenced, and provide all the necessary details to successfully prepare an Asian-style fried rice dish."
+            },
+            {
+                "recipe_name": "Spanish-Style Tomato Rice",
+                "ingredient_relevance": "Good",
+                "additional_ingredients": "Good",
+                "cuisine_suitability": "Good",
+                "instruction_clarity": "Good",
+                "cooking_sequence": "Good",
+                "recipe_completeness": "Good",
+                "overall_quality": "Good",
+                "issues": [],
+                "explanation": "The recipe makes excellent use of the available ingredients (rice, onion, tomato) and incorporates standard pantry staples like olive oil, garlic, broth, and salt which are entirely appropriate for Spanish-style tomato rice. The instructions are clear, logically sequenced, and provide all the necessary details to successfully prepare the dish."
+            },
+            {
+                "recipe_name": "Paneer Capsicum Stir Fry",
+                "ingredient_relevance": "Good",
+                "additional_ingredients": "Good",
+                "cuisine_suitability": "Good",
+                "instruction_clarity": "Good",
+                "cooking_sequence": "Good",
+                "recipe_completeness": "Good",
+                "overall_quality": "Good",
+                "issues": [],
+                "explanation": "The recipe effectively utilizes the available ingredients, uses reasonable pantry staples as additional ingredients, fits the Indian cuisine style well, and provides clear, logically sequenced, and complete instructions."
+            },
+            {
+                "recipe_name": "Paneer and Onion Skewers",
+                "ingredient_relevance": "Good",
+                "additional_ingredients": "Good",
+                "cuisine_suitability": "Good",
+                "instruction_clarity": "Good",
+                "cooking_sequence": "Good",
+                "recipe_completeness": "Good",
+                "overall_quality": "Good",
+                "issues": [],
+                "explanation": "The recipe makes excellent use of the available ingredients, uses reasonable pantry staples as additional ingredients, fits the continental style well, and provides clear, logically sequenced instructions."
+            },
+            {
+                "recipe_name": "Simple Onion Capsicum Paneer Bhurji",
+                "ingredient_relevance": "Good",
+                "additional_ingredients": "Good",
+                "cuisine_suitability": "Good",
+                "instruction_clarity": "Good",
+                "cooking_sequence": "Good",
+                "recipe_completeness": "Good",
+                "overall_quality": "Good",
+                "issues": [],
+                "explanation": "The recipe effectively utilizes the available ingredients, employs reasonable and appropriate additional ingredients for an Indian paneer dish, and provides clear, well-sequenced instructions."
+            },
+            {
+                "recipe_name": "Garlic Chicken Fried Rice",
+                "ingredient_relevance": "Good",
+                "additional_ingredients": "Good",
+                "cuisine_suitability": "Good",
+                "instruction_clarity": "Good",
+                "cooking_sequence": "Good",
+                "recipe_completeness": "Good",
+                "overall_quality": "Good",
+                "issues": [],
+                "explanation": "The recipe effectively utilizes the available ingredients such as chicken, rice, and garlic. The additional ingredients like soy sauce, vegetable oil, and salt are standard and appropriate for fried rice. The instructions are clear, follow a logical step-by-step sequence, and provide all necessary details to successfully prepare the dish."
+            },
+            {
+                "recipe_name": "Garlic Butter Chicken",
+                "ingredient_relevance": "Good",
+                "additional_ingredients": "Good",
+                "cuisine_suitability": "Good",
+                "instruction_clarity": "Good",
+                "cooking_sequence": "Good",
+                "recipe_completeness": "Good",
+                "overall_quality": "Good",
+                "issues": [],
+                "explanation": "The recipe effectively utilizes the available chicken, garlic, and rice. The additional ingredients like butter, salt, and pepper are standard and appropriate for an American-style garlic butter chicken dish. The instructions are clear, follow a logical cooking sequence, and provide all necessary details for preparation."
+            },
+            {
+                "recipe_name": "Garlic Chicken Rice Soup",
+                "ingredient_relevance": "Good",
+                "additional_ingredients": "Good",
+                "cuisine_suitability": "Good",
+                "instruction_clarity": "Good",
+                "cooking_sequence": "Good",
+                "recipe_completeness": "Good",
+                "overall_quality": "Good",
+                "issues": [],
+                "explanation": "The recipe effectively utilizes the user's available ingredients, includes sensible additional ingredients like broth and olive oil, and provides clear, logically sequenced instructions for a Mediterranean-style soup."
+            },
+            {
+                "recipe_name": "Simple Potato Hash",
+                "ingredient_relevance": "Good",
+                "additional_ingredients": "Good",
+                "cuisine_suitability": "Good",
+                "instruction_clarity": "Good",
+                "cooking_sequence": "Good",
+                "recipe_completeness": "Good",
+                "overall_quality": "Good",
+                "issues": [],
+                "explanation": "The recipe makes excellent use of the available potatoes and onion, incorporating reasonable basic pantry staples like oil, salt, and pepper. The instructions are clear, logically sequenced, and provide all necessary information for a successful dish."
+            },
+            {
+                "recipe_name": "Aloo Fry",
+                "ingredient_relevance": "Good",
+                "additional_ingredients": "Good",
+                "cuisine_suitability": "Good",
+                "instruction_clarity": "Good",
+                "cooking_sequence": "Good",
+                "recipe_completeness": "Good",
+                "overall_quality": "Good",
+                "issues": [],
+                "explanation": "The recipe makes excellent use of the available ingredients (potatoes and onions) and incorporates standard, appropriate spices and oil for a traditional Indian Aloo Fry. The instructions are clear, logically sequenced, and easy to follow, providing a complete guide to making the dish."
+            },
+            {
+                "recipe_name": "Potato and Onion Soup",
+                "ingredient_relevance": "Good",
+                "additional_ingredients": "Good",
+                "cuisine_suitability": "Good",
+                "instruction_clarity": "Good",
+                "cooking_sequence": "Good",
+                "recipe_completeness": "Good",
+                "overall_quality": "Good",
+                "issues": [],
+                "explanation": "The recipe makes excellent use of the available potatoes and onions, incorporates standard and reasonable pantry staples, follows a logical and clear cooking sequence suitable for a French-style rustic soup, and provides all necessary details for preparation."
+            },
+            {
+                "recipe_name": "Garlic Spinach Dal",
+                "ingredient_relevance": "Good",
+                "additional_ingredients": "Good",
+                "cuisine_suitability": "Good",
+                "instruction_clarity": "Good",
+                "cooking_sequence": "Good",
+                "recipe_completeness": "Good",
+                "overall_quality": "Good",
+                "issues": [],
+                "explanation": "The recipe makes excellent use of all available ingredients (dal, spinach, garlic), utilizes very reasonable pantry staples as additional ingredients, fits the Indian cuisine well, and provides clear, logical, and complete instructions for preparation."
+            },
+            {
+                "recipe_name": "Spinach Soup with Garlic Infusion",
+                "ingredient_relevance": "Good",
+                "additional_ingredients": "Good",
+                "cuisine_suitability": "Good",
+                "instruction_clarity": "Good",
+                "cooking_sequence": "Good",
+                "recipe_completeness": "Good",
+                "overall_quality": "Good",
+                "issues": [],
+                "explanation": "The recipe makes excellent use of the available ingredients (spinach, dal, and garlic) and introduces reasonable pantry staples like olive oil, broth, and seasonings. The instructions are clear, follow a logical cooking sequence, and provide all necessary details for preparation."
+            },
+            {
+                "recipe_name": "Garlicky Dal Stir-Fry with Spinach",
+                "ingredient_relevance": "Good",
+                "additional_ingredients": "Good",
+                "cuisine_suitability": "Good",
+                "instruction_clarity": "Good",
+                "cooking_sequence": "Good",
+                "recipe_completeness": "Good",
+                "overall_quality": "Good",
+                "issues": [],
+                "explanation": "The recipe effectively utilizes the user's available ingredients, includes reasonable additional ingredients, provides clear and logical step-by-step instructions, and is complete enough to prepare the dish successfully."
+            }
+        ]
+    }
+}

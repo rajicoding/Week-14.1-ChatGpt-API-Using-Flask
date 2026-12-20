@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chef Assistant | AI Cooking Companion</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #F7F4EC;
+            color: #253B30;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+
+        .header {
+            text-align: center;
+            padding: 25px 20px 15px;
+        }
+
+        .app-title {
+            font-size: 30px;
+            font-weight: 800;
+            color: #174D38;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 7px;
+            color: #49634F;
+        }
+
+        .tagline {
+            font-size: 13px;
+            font-style: italic;
+            color: #B28A2C;
+            margin-top: 5px;
+        }
+
+        /* Main container */
+
+        .chat-container {
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+            padding: 30px 25px 45px;
+        }
+
+        /* Welcome section */
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .welcome-label {
+            display: inline-block;
+            background: #E6EFE5;
+            color: #286344;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .welcome h1 {
+            font-size: 38px;
+            font-weight: 800;
+            color: #174D38;
+            margin-bottom: 15px;
+            letter-spacing: -1.2px;
+        }
+
+        .welcome p {
+            color: #69766B;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 620px;
+            margin: auto;
+        }
+
+        /* Decorative ingredient section */
+
+        .ingredient-banner {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            margin: 28px auto;
+            flex-wrap: wrap;
+        }
+
+        .ingredient-item {
+            background: white;
+            border: 1px solid #EAE5D9;
+            border-radius: 16px;
+            padding: 12px 18px;
+            font-size: 14px;
+            color: #52654F;
+            box-shadow: 0 4px 12px rgba(40, 70, 45, 0.05);
+        }
+
+        /* Input area */
+
+        .input-area {
+            width: 100%;
+            max-width: 760px;
+            margin: auto;
+        }
+
+        .input-heading {
+            font-size: 15px;
+            font-weight: 700;
+            color: #345640;
+            margin-bottom: 12px;
+        }
+
+        form {
+            background: #FFFFFF;
+            border: 1.5px solid #D9E3D6;
+            border-radius: 22px;
+            padding: 18px;
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            box-shadow: 0 8px 25px rgba(35, 65, 40, 0.08);
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+
+        form:focus-within {
+            border-color: #43845C;
+            box-shadow: 0 8px 28px rgba(35, 90, 55, 0.13);
+        }
+
+        textarea {
+            flex: 1;
+            resize: vertical;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #263D30;
+            font-size: 15px;
+            line-height: 1.7;
+            min-height: 75px;
+            max-height: 180px;
+        }
+
+        textarea::placeholder {
+            color: #A2ACA2;
+        }
+
+        button {
+            min-width: 52px;
+            height: 52px;
+            border: none;
+            border-radius: 16px;
+            background: #176342;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: #104B31;
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            opacity: 0.65;
+            cursor: wait;
+            transform: none;
+        }
+
+        /* Suggestions */
+
+        .suggestions {
+            margin-top: 20px;
+        }
+
+        .suggestion-title {
+            font-size: 12px;
+            color: #829083;
+            margin-bottom: 11px;
+            font-weight: 600;
+        }
+
+        .chips {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            background: #EAF0E6;
+            color: #41634A;
+            border: 1px solid #DCE7D8;
+            padding: 9px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chip:hover {
+            background: #D6E7D3;
+            border-color: #A9C6A5;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            color: #899389;
+            font-size: 12px;
+            margin-top: 28px;
+        }
+
+        .footer span {
+            color: #43845C;
+            font-weight: 700;
+        }
+
+        .loading-message {
+            display: none;
+            text-align: center;
+            color: #477452;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 18px;
+        }
+
+        /* Mobile */
+
+        @media(max-width: 600px) {
+            .header {
+                padding: 22px 15px 10px;
+            }
+
+            .app-title {
+                font-size: 25px;
+            }
+
+            .subtitle {
+                font-size: 12px;
+            }
+
+            .chat-container {
+                padding: 30px 18px;
+            }
+
+            .welcome h1 {
+                font-size: 29px;
+            }
+
+            .welcome p {
+                font-size: 13px;
+            }
+
+            .ingredient-banner {
+                gap: 9px;
+            }
+
+            .ingredient-item {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            form {
+                padding: 12px;
+            }
+        }
+ .disclaimer {
+    text-align: center;
+    margin: 15px auto 20px;
+    padding: 12px 15px;
+    color: #A83232;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+    border: 1px solid #D9A0A0;
+    border-radius: 8px;
+    background-color: #FFF5F3;
+    width: 95%;
+    max-width: 1100px;
+    box-sizing: border-box;
+}
+
+.disclaimer strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    color: #B22222;
+}
+
+.disclaimer p {
+    font-weight: 600;
+    margin: 0;
+    white-space: nowrap;
+}
+
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="app-title">👨‍🍳 Chef Assistant</div>
+    <div class="subtitle">
+        An AI-Powered Conversational Cooking Assistant
+    </div>
+    <div class="tagline">
+        Your Last-Minute Kitchen Helper!
+    </div>
+</header>
+
+<main class="chat-container">
+
+    <section class="welcome">
+        <div class="welcome-label">✨ YOUR AI KITCHEN COMPANION</div>
+
+        <h1>What's cooking today?</h1>
+
+        <p>
+            Have ingredients but don't know what to cook?
+            Just tell me what you have, and I'll turn them
+            into three delicious recipe ideas!
+        </p>
+    </section>
+
+    <section class="ingredient-banner">
+        <div class="ingredient-item">🍅 Fresh Tomatoes</div>
+        <div class="ingredient-item">🥔 Potatoes</div>
+        <div class="ingredient-item">🍚 Rice</div>
+        <div class="ingredient-item">🧅 Onions</div>
+    </section>
+
+    <section class="input-area">
+
+        <div class="input-heading">
+            🥗 Tell me what's in your kitchen
+        </div>
+
+        <form id="recipeForm" action="/chat" method="POST">
+
+            <textarea
+                id="prompt"
+                name="prompt"
+                placeholder="e.g. I have rice, tomatoes, onions and potatoes. I don't have milk or cheese..."
+                required></textarea>
+
+            <button id="submitButton" type="submit"
+                aria-label="Generate recipes">↑</button>
+
+        </form>
+
+        <div class="suggestions">
+            <div class="suggestion-title">
+                NEED SOME INSPIRATION? TRY ADDING:
+            </div>
+
+            <div class="chips">
+                <span class="chip" data-ingredient="Rice">🍚 Rice</span>
+                <span class="chip" data-ingredient="Tomatoes">🍅 Tomatoes</span>
+                <span class="chip" data-ingredient="Potatoes">🥔 Potatoes</span>
+                <span class="chip" data-ingredient="Onions">🧅 Onions</span>
+                <span class="chip" data-ingredient="Green peas">🫛 Green peas</span>
+            </div>
+        </div>
+
+        <div class="loading-message" id="loadingMessage">
+            👨‍🍳 Chef is preparing your recipes... Please wait!
+        </div>
+
+        <div class="disclaimer">
+    <strong>DISCLAIMER</strong>
+    <p>
+        This application is developed strictly for educational
+        and demonstration purposes only. It is not intended
+        for commercial use.
+    </p>
+</div>
+py
+        <div class="footer">
+            Powered by <span>Google Gemini AI</span> · Made for food lovers ❤️
+        </div>
+
+        
+
+    </section>
+
+</main>
+
+<script>
+    const promptBox = document.getElementById("prompt");
+    const chips = document.querySelectorAll(".chip");
+
+    chips.forEach(chip => {
+        chip.addEventListener("click", () => {
+            const ingredient = chip.dataset.ingredient;
+
+            const currentText = promptBox.value.trim();
+
+            promptBox.value = currentText
+                ? currentText + ", " + ingredient
+                : "I have " + ingredient.toLowerCase();
+
+            promptBox.focus();
+        });
+    });
+
+    document.getElementById("recipeForm").addEventListener("submit", () => {
+        document.getElementById("loadingMessage").style.display = "block";
+
+        const button = document.getElementById("submitButton");
+        button.disabled = true;
+        button.textContent = "…";
+    });
+</script>
+
+</body>
+</html>

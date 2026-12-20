@@ -1,0 +1,40 @@
+{
+    "Available Ingredient Names": {
+        "TP": 31,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1.0,
+        "Recall": 1.0,
+        "F1 Score": 1.0
+    },
+    "Unavailable Ingredient Names": {
+        "TP": 8,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1.0,
+        "Recall": 1.0,
+        "F1 Score": 1.0
+    },
+    "Available Ingredient Quantities": {
+        "Correct": 31,
+        "Incorrect": 0,
+        "Accuracy": 1.0
+    },
+    "Unavailable Ingredient Quantities": {
+        "Correct": 8,
+        "Incorrect": 0,
+        "Accuracy": 1.0
+    },
+    "Ingredient Availability Classification": {
+        "Correct": 39,
+        "Misclassified": 0,
+        "Missed": 0,
+        "Extra": 0,
+        "Accuracy": 1.0
+    },
+    "JSON Structure Validation": {
+        "Valid": 17,
+        "Invalid": 0,
+        "Accuracy": 1.0
+    }
+}
